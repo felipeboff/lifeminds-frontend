@@ -1,71 +1,123 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type Variant =
+const WEIGHTS = {
+  thin: "font-thin",
+  extralight: "font-extralight",
+  light: "font-light",
+  normal: "font-normal",
+  medium: "font-medium",
+  semibold: "font-semibold",
+  bold: "font-bold",
+  extrabold: "font-extrabold",
+  black: "font-black",
+} as const;
+
+const VARIANTS = {
+  h1: {
+    cls: "scroll-m-20 text-4xl tracking-tight lg:text-5xl",
+    tag: "h1",
+    weight: "extrabold",
+  },
+  h2: {
+    cls: "scroll-m-20 text-3xl tracking-tight",
+    tag: "h2",
+    weight: "semibold",
+  },
+  h3: {
+    cls: "scroll-m-20 text-2xl tracking-tight",
+    tag: "h3",
+    weight: "semibold",
+  },
+  h4: {
+    cls: "scroll-m-20 text-xl tracking-tight",
+    tag: "h4",
+    weight: "semibold",
+  },
+  h5: {
+    cls: "text-lg",
+    tag: "h5",
+    weight: "semibold",
+  },
+  h6: {
+    cls: "text-base",
+    tag: "h6",
+    weight: "semibold",
+  },
+  subtitle1: {
+    cls: "text-base text-muted-foreground",
+    tag: "p",
+    weight: "normal",
+  },
+  subtitle2: {
+    cls: "text-sm text-muted-foreground",
+    tag: "p",
+    weight: "normal",
+  },
+  body1: {
+    cls: "text-base leading-7",
+    tag: "p",
+    weight: "normal",
+  },
+  body2: {
+    cls: "text-sm leading-6",
+    tag: "p",
+    weight: "normal",
+  },
+  button: {
+    cls: "text-sm uppercase",
+    tag: "span",
+    weight: "medium",
+  },
+  caption: {
+    cls: "text-xs text-muted-foreground",
+    tag: "span",
+    weight: "normal",
+  },
+  overline: {
+    cls: "text-xs uppercase tracking-wider text-muted-foreground",
+    tag: "span",
+    weight: "medium",
+  },
+} as const;
+
+type Variant = keyof typeof VARIANTS;
+type Weight = keyof typeof WEIGHTS;
+type TextTags =
   | "h1"
   | "h2"
   | "h3"
   | "h4"
   | "h5"
   | "h6"
-  | "subtitle1"
-  | "subtitle2"
-  | "body1"
-  | "body2"
-  | "button"
-  | "caption"
-  | "overline";
+  | "p"
+  | "span"
+  | "strong"
+  | "em"
+  | "small"
+  | "label";
 
 interface TypographyProps extends React.HTMLAttributes<HTMLElement> {
   variant?: Variant;
-  as?: React.ElementType;
+  as?: TextTags;
+  weight?: Weight;
 }
-
-const variantClasses: Record<Variant, string> = {
-  h1: "scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-5xl",
-  h2: "scroll-m-20 text-3xl font-semibold tracking-tight",
-  h3: "scroll-m-20 text-2xl font-semibold tracking-tight",
-  h4: "scroll-m-20 text-xl font-semibold tracking-tight",
-  h5: "text-lg font-semibold",
-  h6: "text-base font-semibold",
-  subtitle1: "text-base text-muted-foreground",
-  subtitle2: "text-sm text-muted-foreground",
-  body1: "text-base leading-7",
-  body2: "text-sm leading-6",
-  button: "text-sm font-medium uppercase",
-  caption: "text-xs text-muted-foreground",
-  overline:
-    "text-xs font-medium uppercase tracking-wider text-muted-foreground",
-};
-
-const defaultTags: Record<Variant, React.ElementType> = {
-  h1: "h1",
-  h2: "h2",
-  h3: "h3",
-  h4: "h4",
-  h5: "h5",
-  h6: "h6",
-  subtitle1: "h6",
-  subtitle2: "h6",
-  body1: "p",
-  body2: "p",
-  button: "span",
-  caption: "span",
-  overline: "span",
-};
 
 export function Typography({
   variant = "body1",
   as,
+  weight,
   className,
   children,
   ...props
 }: TypographyProps) {
-  const Component = as || defaultTags[variant];
+  const v = VARIANTS[variant];
+  const Tag = (as ?? v.tag) as TextTags;
+  const w = weight ?? v.weight;
 
   return (
-    <Component className={cn(variantClasses[variant], className)} {...props}>
+    <Tag className={cn(v.cls, WEIGHTS[w], className)} {...props}>
       {children}
-    </Component>
+    </Tag>
   );
 }
