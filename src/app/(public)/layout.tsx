@@ -1,3 +1,4 @@
+import AuthGuard from "@/features/auth/AuthGuard";
 import { ReactNode } from "react";
 
 type Props = {
@@ -5,7 +6,7 @@ type Props = {
 };
 
 const LayoutGuestOnly = ({ children }: Props) => {
-  return <>{children}</>;
+  return <AuthGuard isPublic>{children}</AuthGuard>;
 };
 
 export default LayoutGuestOnly;

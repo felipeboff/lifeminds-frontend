@@ -18,7 +18,7 @@ export default function LoginPage() {
       const { error } = await authClient.signIn.email({ email, password });
       if (error) throw error;
       // Session is set via cookies; redirect to your app area
-      window.location.href = "/dashboard";
+      window.location.href = "/";
     } catch (err: any) {
       setError(err?.message ?? "Falha ao entrar.");
     } finally {
@@ -37,7 +37,7 @@ export default function LoginPage() {
         name,
       });
       if (error) throw error;
-      window.location.href = "/dashboard";
+      window.location.href = "/";
     } catch (err: any) {
       setError(err?.message ?? "Falha no cadastro.");
     } finally {
