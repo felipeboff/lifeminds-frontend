@@ -1,10 +1,31 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type AsTag = keyof React.JSX.IntrinsicElements;
+type BlockTag =
+  | "div"
+  | "section"
+  | "main"
+  | "header"
+  | "footer"
+  | "nav"
+  | "aside"
+  | "article"
+  | "ul"
+  | "li"
+  | "span";
+
+type AlignItems = "start" | "center" | "end" | "stretch" | "baseline";
+type JustifyContent =
+  | "start"
+  | "center"
+  | "end"
+  | "between"
+  | "around"
+  | "evenly";
+type FlexWrap = "nowrap" | "wrap" | "wrap-reverse";
 
 export interface ContainerProps extends React.HTMLAttributes<HTMLElement> {
-  as?: AsTag;
+  as?: BlockTag;
   maxW?: string;
   padded?: boolean;
   center?: boolean;
@@ -18,7 +39,7 @@ export function Container({
   className,
   ...props
 }: ContainerProps) {
-  const Tag = as as any;
+  const Tag: React.ElementType = as;
   const classes = [
     `max-w-${maxW}`,
     center ? "mx-auto" : "",
@@ -29,11 +50,11 @@ export function Container({
 }
 
 export interface FlexProps extends React.HTMLAttributes<HTMLElement> {
-  as?: AsTag;
+  as?: BlockTag;
   direction?: "row" | "col";
-  align?: string;
-  justify?: string;
-  wrap?: string;
+  align?: AlignItems;
+  justify?: JustifyContent;
+  wrap?: FlexWrap;
   gap?: number;
 }
 
@@ -47,7 +68,7 @@ export function Flex({
   className,
   ...props
 }: FlexProps) {
-  const Tag = as as any;
+  const Tag: React.ElementType = as;
   const classes = ["flex"];
 
   classes.push(direction === "col" ? "flex-col" : "flex-row");
@@ -65,7 +86,7 @@ export function Flex({
 }
 
 export interface FlexItemProps extends React.HTMLAttributes<HTMLElement> {
-  as?: AsTag;
+  as?: BlockTag;
   grow?: boolean;
   shrink?: boolean;
   basis?: string;
@@ -79,7 +100,7 @@ export function FlexItem({
   className,
   ...props
 }: FlexItemProps) {
-  const Tag = as as any;
+  const Tag: React.ElementType = as;
   const classes = [
     grow ? "flex-grow" : "",
     shrink ? "flex-shrink" : "",
@@ -116,7 +137,7 @@ export function FlexCol({
 }
 
 export interface GridProps extends React.HTMLAttributes<HTMLElement> {
-  as?: AsTag;
+  as?: BlockTag;
   cols?: number;
   gap?: number;
 }
@@ -124,17 +145,17 @@ export interface GridProps extends React.HTMLAttributes<HTMLElement> {
 export function Grid({
   as = "div",
   cols = 12,
-  gap = 4,
+  gap = 6,
   className,
   ...props
 }: GridProps) {
-  const Tag = as as any;
+  const Tag: React.ElementType = as;
   const classes = ["grid", `grid-cols-${cols}`, `gap-${gap}`, className || ""];
   return <Tag className={cn(classes.join(" "))} {...props} />;
 }
 
 export interface GridItemProps extends React.HTMLAttributes<HTMLElement> {
-  as?: AsTag;
+  as?: BlockTag;
   colSpan?: number;
   rowSpan?: number;
 }
@@ -146,7 +167,7 @@ export function GridItem({
   className,
   ...props
 }: GridItemProps) {
-  const Tag = as as any;
+  const Tag: React.ElementType = as;
   const classes = [
     colSpan ? `col-span-${colSpan}` : "",
     rowSpan ? `row-span-${rowSpan}` : "",
