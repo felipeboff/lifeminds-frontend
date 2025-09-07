@@ -1,3 +1,4 @@
+import AuthGuard from "@/features/auth/AuthGuard";
 import { ReactNode } from "react";
 
 type Props = {
@@ -5,7 +6,7 @@ type Props = {
 };
 
 const LayoutDashboard = ({ children }: Props) => {
-  return <>{children}</>;
+  return <AuthGuard>{children}</AuthGuard>;
 };
 
 export default LayoutDashboard;
