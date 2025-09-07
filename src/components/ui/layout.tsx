@@ -22,7 +22,7 @@ export function Container({
   const classes = [
     `max-w-${maxW}`,
     center ? "mx-auto" : "",
-    padded ? "px-4 sm:px-6 lg:px-8" : "",
+    padded ? "px-6" : "",
     className || "",
   ];
   return <Tag className={cn(classes.join(" "))} {...props} />;
@@ -43,7 +43,7 @@ export function Flex({
   align,
   justify,
   wrap = "nowrap",
-  gap,
+  gap = 6,
   className,
   ...props
 }: FlexProps) {
@@ -93,9 +93,9 @@ export interface StackProps extends Omit<FlexProps, "wrap"> {
   gap?: number;
 }
 
-export function HStack({
+export function FlexRow({
   as = "div",
-  gap = 2,
+  gap = 6,
   className,
   ...props
 }: StackProps) {
@@ -104,32 +104,14 @@ export function HStack({
   );
 }
 
-export function VStack({
+export function FlexCol({
   as = "div",
-  gap = 2,
+  gap = 6,
   className,
   ...props
 }: StackProps) {
   return (
     <Flex as={as} direction="col" gap={gap} className={className} {...props} />
-  );
-}
-
-export function Stack({
-  as = "div",
-  direction = "col",
-  gap = 2,
-  className,
-  ...props
-}: StackProps) {
-  return (
-    <Flex
-      as={as}
-      direction={direction}
-      gap={gap}
-      className={className}
-      {...props}
-    />
   );
 }
 

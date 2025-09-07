@@ -98,13 +98,13 @@ type TextTags =
   | "label";
 
 interface TypographyProps extends React.HTMLAttributes<HTMLElement> {
-  variant?: Variant;
+  variant: Variant;
   as?: TextTags;
   weight?: Weight;
 }
 
 export function Typography({
-  variant = "body1",
+  variant,
   as,
   weight,
   className,
