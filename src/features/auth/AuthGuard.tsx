@@ -1,46 +1,20 @@
-"use client";
-
-import { useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
-import { toast } from "sonner";
+import type { ReactNode } from "react";
+import { redirect } from "next/navigation";
+import { getServerSession } from "@/lib/server-session";
 
 type Props = {
-  children: React.ReactNode;
+  children: ReactNode;
   isPublic?: boolean;
 };
 
-export const AuthGuard = ({ children, isPublic = false }: Props) => {
-  const router = useRouter();
-  const pathname = usePathname();
-  const { data: session, isPending, error } = authClient.useSession();
+export default async function AuthGuard({ children, isPublic = false }: Props) {
+  const session = await getServerSession();
 
-  const publicRoute =
-    isPublic || pathname === "/login" || pathname === "/register";
+  if (!session && isPublic) return children;
 
-  useEffect(() => {
-    if (isPending) return;
+  if (!session && !isPublic) redirect("/sign-in");
 
-    if (!session && !publicRoute) {
-      router.replace("/login");
-    }
+  if (session && isPublic) redirect("/");
 
-    if (session && publicRoute) {
-      router.replace("/");
-    }
-  }, [isPending, session, publicRoute, router]);
-
-  if (isPending) return;
-
-  if (error) {
-    router.replace("/login");
-    toast.error("Erro de sessão");
-    return;
-  }
-
-  if (publicRoute || session) {
-    return <>{children}</>;
-  }
-
-  return null;
-};
+  return children;
+}

@@ -4,5 +4,3 @@ export const authClient = createAuthClient({
   baseURL: `${process.env.NEXT_PUBLIC_API_URL}/auth`,
   fetchOptions: { credentials: "include" },
 });
-
-export const { useSession, signIn, signUp, signOut, $fetch } = authClient;
