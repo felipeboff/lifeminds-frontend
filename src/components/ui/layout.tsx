@@ -12,6 +12,7 @@ type BlockTag =
   | "article"
   | "ul"
   | "li"
+  | "form"
   | "span";
 
 type AlignItems = "start" | "center" | "end" | "stretch" | "baseline";
@@ -60,7 +61,7 @@ export interface FlexProps extends React.HTMLAttributes<HTMLElement> {
 
 export function Flex({
   as = "div",
-  direction = "row",
+  direction = "col",
   align,
   justify,
   wrap = "nowrap",
@@ -69,7 +70,7 @@ export function Flex({
   ...props
 }: FlexProps) {
   const Tag: React.ElementType = as;
-  const classes = ["flex"];
+  const classes = ["flex", "w-full"];
 
   classes.push(direction === "col" ? "flex-col" : "flex-row");
 
@@ -105,6 +106,7 @@ export function FlexItem({
     grow ? "flex-grow" : "",
     shrink ? "flex-shrink" : "",
     basis ? `basis-${basis}` : "",
+    "w-full",
     className || "",
   ];
   return <Tag className={cn(classes.join(" "))} {...props} />;
@@ -138,19 +140,19 @@ export function FlexCol({
 
 export interface GridProps extends React.HTMLAttributes<HTMLElement> {
   as?: BlockTag;
-  cols?: number;
+  cols?: string;
   gap?: number;
 }
 
 export function Grid({
   as = "div",
-  cols = 12,
+  cols = "grid-cols-12",
   gap = 6,
   className,
   ...props
 }: GridProps) {
   const Tag: React.ElementType = as;
-  const classes = ["grid", `grid-cols-${cols}`, `gap-${gap}`, className || ""];
+  const classes = ["grid", `gap-${gap}`, cols, className || ""];
   return <Tag className={cn(classes.join(" "))} {...props} />;
 }
 
@@ -171,6 +173,7 @@ export function GridItem({
   const classes = [
     colSpan ? `col-span-${colSpan}` : "",
     rowSpan ? `row-span-${rowSpan}` : "",
+    "min-h-1",
     className || "",
   ];
   return <Tag className={cn(classes.join(" "))} {...props} />;

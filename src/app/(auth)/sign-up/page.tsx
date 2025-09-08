@@ -1,7 +1,7 @@
 import { Container, Flex } from "@/components/ui/layout";
 import { Typography } from "@/components/ui/typography";
 
-const RegisterPage = () => {
+const SignUpPage = () => {
   return (
     <Container>
       <Flex>
@@ -13,4 +13,4 @@ const RegisterPage = () => {
   );
 };
 
-export default RegisterPage;
+export default SignUpPage;

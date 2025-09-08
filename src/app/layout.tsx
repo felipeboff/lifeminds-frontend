@@ -17,9 +17,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${inter.className} antialiased`}>
+      <body
+        className={`${inter.className} antialiased min-h-dvh min-w-full bg-primary text-secondary`}
+      >
         {children}
-        <Toaster />
+        <Toaster richColors expand position="top-right" />
       </body>
     </html>
   );
