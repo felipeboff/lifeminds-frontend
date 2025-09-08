@@ -1,16 +1,16 @@
-import { Container, Flex } from "@/components/ui/layout";
-import { Typography } from "@/components/ui/typography";
+import { Grid, GridItem } from "@/components/ui/layout";
+import SignUp from "@/views/auth/SignUp";
 
-const SignUpPage = () => {
+export default function Page() {
   return (
-    <Container>
-      <Flex>
-        <Typography variant="h1">Título da página</Typography>
-        <Typography variant="h1">Título da página</Typography>
-        <Typography variant="h1">Título da página</Typography>
-      </Flex>
-    </Container>
+    <Grid cols="grid-cols-3" className="min-h-dvh">
+      <GridItem colSpan={2}></GridItem>
+      <GridItem
+        colSpan={1}
+        className="p-12 justify-center bg-primary-foreground text-primary"
+      >
+        <SignUp />
+      </GridItem>
+    </Grid>
   );
-};
-
-export default SignUpPage;
+}
