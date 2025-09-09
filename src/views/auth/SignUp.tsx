@@ -8,8 +8,6 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { Flex, FlexItem, FlexRow } from "@/components/ui/layout";
-import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import GoogleIcon from "@/assets/icons/google";
 import { authClient } from "@/lib/auth-client";
@@ -105,14 +103,16 @@ export default function SignUp() {
   };
 
   return (
-    <Flex justify="center" align="center" className="min-h-full">
-      <FlexItem className="space-y-6 w-full">
-        <Typography variant="h2">Crie sua conta</Typography>
-        <Typography variant="body1">Comece agora gratuitamente.</Typography>
+    <div className="flex flex-col justify-center items-center min-h-full">
+      <div className="flex flex-col gap-6 w-full">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-4xl font-bold">Crie sua conta</h2>
+          <p className="text-base">Comece agora gratuitamente.</p>
+        </div>
 
         <Form {...form}>
           <form
-            className="w-full space-y-4"
+            className="flex flex-col gap-4"
             onSubmit={form.handleSubmit(onSubmit)}
           >
             <FormField
@@ -207,15 +207,13 @@ export default function SignUp() {
           <GoogleIcon /> Continuar com Google
         </Button>
 
-        <FlexRow justify="center" gap={2}>
-          <Typography variant="body1" className="text-sm">
-            Já tem conta?
-          </Typography>
+        <div className="flex flex-row gap-1 justify-center">
+          <span className="text-sm font-normal">Já tem conta?</span>
           <Link href="/sign-in" className="text-sm font-normal">
             Entrar
           </Link>
-        </FlexRow>
-      </FlexItem>
-    </Flex>
+        </div>
+      </div>
+    </div>
   );
 }

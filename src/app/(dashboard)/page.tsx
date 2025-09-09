@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Typography } from "@/components/ui/typography";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
@@ -20,7 +19,7 @@ const HomePage = () => {
 
   return (
     <>
-      <Typography variant="h1">Home</Typography>
+      <h1>Home</h1>
       <Button onClick={handleSignOut} className="mt-4">
         Sair
       </Button>

@@ -1,7 +1,5 @@
 "use client";
 
-import { Flex, FlexItem, FlexRow } from "@/components/ui/layout";
-import { Typography } from "@/components/ui/typography";
 import { Button } from "@/components/ui/button";
 import GoogleIcon from "@/assets/icons/google";
 import Link from "next/link";
@@ -9,7 +7,7 @@ import { toast } from "sonner";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
-import { signIn } from "@/actions/auth/sign-in"; // mantém tua action server
+import { signIn } from "@/actions/auth/sign-in";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -86,14 +84,16 @@ export default function SignIn() {
   const submitting = form.formState.isSubmitting;
 
   return (
-    <Flex justify="center" align="center" className="min-h-full">
-      <FlexItem className="space-y-6 w-full">
-        <Typography variant="h2">Acesse sua conta</Typography>
-        <Typography variant="body1">Faça login para continuar.</Typography>
+    <div className="flex flex-col justify-center items-center min-h-full">
+      <div className="flex flex-col gap-6 w-full">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-4xl font-bold">Acesse sua conta</h2>
+          <p className="text-base">Faça login para continuar.</p>
+        </div>
 
         <Form {...form}>
           <form
-            className="w-full space-y-4"
+            className="w-full flex flex-col gap-4"
             onSubmit={form.handleSubmit(onEmailPassword)}
           >
             <FormField
@@ -156,15 +156,13 @@ export default function SignIn() {
           <GoogleIcon /> Continuar com Google
         </Button>
 
-        <FlexRow justify="center" gap={2}>
-          <Typography variant="body1" className="text-sm">
-            Ainda não tem conta?
-          </Typography>
+        <div className="flex flex-row gap-1 justify-center">
+          <span className="text-sm font-normal">Ainda não tem conta?</span>
           <Link href="/sign-up" className="text-sm font-normal">
             Criar conta
           </Link>
-        </FlexRow>
-      </FlexItem>
-    </Flex>
+        </div>
+      </div>
+    </div>
   );
 }
