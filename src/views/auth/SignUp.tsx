@@ -103,7 +103,7 @@ export default function SignUp() {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-full">
+    <div className="flex flex-col justify-center items-center min-h-full w-full">
       <div className="flex flex-col gap-6 w-full">
         <div className="flex flex-col gap-2">
           <h2 className="text-4xl font-bold">Crie sua conta</h2>
