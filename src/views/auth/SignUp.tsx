@@ -11,7 +11,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import GoogleIcon from "@/assets/icons/google";
 import { authClient } from "@/lib/auth-client";
-import { signUp } from "@/actions/auth/sign-up";
 import {
   Form,
   FormField,
@@ -22,6 +21,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
+import { HeadingPage, Paragraph, TextLink } from "@/components/ui/typography";
 
 const schema = z
   .object({
@@ -72,7 +72,7 @@ export default function SignUp() {
 
   const onSubmit = async (values: FormValues) => {
     try {
-      await signUp(values);
+      await authClient.signUp.email(values);
       toast.success("Conta criada com sucesso.");
       router.replace("/");
     } catch {
@@ -106,8 +106,10 @@ export default function SignUp() {
     <div className="flex flex-col justify-center items-center min-h-full w-full">
       <div className="flex flex-col gap-6 w-full">
         <div className="flex flex-col gap-2">
-          <h2 className="text-4xl font-bold">Crie sua conta</h2>
-          <p className="text-base">Comece agora gratuitamente.</p>
+          <HeadingPage>Crie sua conta</HeadingPage>
+          <Paragraph className="text-gray-500">
+            Comece agora gratuitamente.
+          </Paragraph>
         </div>
 
         <Form {...form}>
@@ -194,24 +196,24 @@ export default function SignUp() {
                 "Criar conta"
               )}
             </Button>
+
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={signUpWithGoogle}
+              disabled={submitting}
+              className="w-full"
+            >
+              <GoogleIcon /> Continuar com Google
+            </Button>
           </form>
         </Form>
 
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={signUpWithGoogle}
-          disabled={submitting}
-          className="w-full"
-        >
-          <GoogleIcon /> Continuar com Google
-        </Button>
-
         <div className="flex flex-row gap-1 justify-center">
           <span className="text-sm font-normal">Já tem conta?</span>
-          <Link href="/sign-in" className="text-sm font-normal">
+          <TextLink href="/sign-in" className="text-sm font-normal">
             Entrar
-          </Link>
+          </TextLink>
         </div>
       </div>
     </div>

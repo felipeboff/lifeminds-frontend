@@ -7,6 +7,8 @@ import { authClient } from "@/lib/auth-client";
 const HomePage = () => {
   const router = useRouter();
 
+  const cookie = authClient.useSession();
+
   const handleSignOut = async () => {
     await authClient.signOut({
       fetchOptions: {
@@ -20,6 +22,7 @@ const HomePage = () => {
   return (
     <>
       <h1>Home</h1>
+      <p>{cookie.data?.user.name ?? ""}</p>
       <Button onClick={handleSignOut} className="mt-4">
         Sair
       </Button>

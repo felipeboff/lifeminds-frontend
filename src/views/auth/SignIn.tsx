@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { authClient } from "@/lib/auth-client";
-import { signIn } from "@/actions/auth/sign-in";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -21,6 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Loader2 } from "lucide-react";
+import { HeadingPage, Paragraph, TextLink } from "@/components/ui/typography";
 
 const schema = z.object({
   email: z.email("Digite um e-mail válido."),
@@ -43,7 +43,7 @@ export default function SignIn() {
     if (!status) return;
 
     if (status === "success") {
-      toast.success(`Login realizado com sucesso.`);
+      toast.success("Login realizado com sucesso.");
       router.replace("/");
     } else if (status === "newUser") {
       toast.success("Conta criada com sucesso.");
@@ -57,7 +57,7 @@ export default function SignIn() {
 
   const onEmailPassword = async (values: SignInValues) => {
     try {
-      await signIn(values);
+      await authClient.signIn.email(values);
       toast.success("Login realizado com sucesso.");
       router.replace("/");
     } catch {
@@ -87,8 +87,10 @@ export default function SignIn() {
     <div className="flex flex-col justify-center items-center min-h-full w-full">
       <div className="flex flex-col gap-6 w-full">
         <div className="flex flex-col gap-2">
-          <h2 className="text-4xl font-bold">Acesse sua conta</h2>
-          <p className="text-base">Faça login para continuar.</p>
+          <HeadingPage>Acesse sua conta</HeadingPage>
+          <Paragraph className="text-gray-500">
+            Faça login para continuar.
+          </Paragraph>
         </div>
 
         <Form {...form}>
@@ -135,32 +137,32 @@ export default function SignIn() {
             />
 
             <div className="text-right">
-              <Link href="/forget-password" className="text-sm">
+              <TextLink href="/forget-password" className="text-sm">
                 Esqueceu sua senha?
-              </Link>
+              </TextLink>
             </div>
 
             <Button className="w-full" type="submit" disabled={submitting}>
               {submitting ? <Loader2 className="animate-spin" /> : "Entrar"}
             </Button>
+
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={signInWithGoogle}
+              disabled={submitting}
+              className="w-full"
+            >
+              <GoogleIcon /> Continuar com Google
+            </Button>
           </form>
         </Form>
 
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={signInWithGoogle}
-          disabled={submitting}
-          className="w-full"
-        >
-          <GoogleIcon /> Continuar com Google
-        </Button>
-
         <div className="flex flex-row gap-1 justify-center">
           <span className="text-sm font-normal">Ainda não tem conta?</span>
-          <Link href="/sign-up" className="text-sm font-normal">
+          <TextLink href="/sign-up" className="text-sm font-normal">
             Criar conta
-          </Link>
+          </TextLink>
         </div>
       </div>
     </div>
