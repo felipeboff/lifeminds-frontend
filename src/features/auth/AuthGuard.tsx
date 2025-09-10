@@ -1,6 +1,10 @@
+"use server";
+import "server-only";
+
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
-import { getServerSession } from "@/lib/server-session";
+import { authClient } from "@/lib/auth-client";
+import { headers } from "next/headers";
 
 type Props = {
   children: ReactNode;
@@ -8,7 +12,11 @@ type Props = {
 };
 
 export default async function AuthGuard({ children, isPublic = false }: Props) {
-  const session = await getServerSession();
+  const session = await authClient.getSession({
+    fetchOptions: {
+      headers: await headers(),
+    },
+  });
 
   if (!session && isPublic) return children;
 
