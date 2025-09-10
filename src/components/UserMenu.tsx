@@ -1,6 +1,4 @@
-"use client";
-
-import { MoreVertical, User, CreditCard, Bell, LogOut } from "lucide-react";
+import { User, Bell, LogOut } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -15,7 +13,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from "@/components/ui/sidebar";
 import { User as UserSession } from "better-auth/types";
 
@@ -40,9 +37,7 @@ const UserIdentity = ({ user }: Props) => {
   );
 };
 
-export function UserMenu({ user }: Props) {
-  const { isMobile } = useSidebar();
-
+export const UserMenu = ({ user }: Props) => {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -57,7 +52,6 @@ export function UserMenu({ user }: Props) {
           </DropdownMenuTrigger>
           <DropdownMenuContent
             className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
@@ -87,4 +81,4 @@ export function UserMenu({ user }: Props) {
       </SidebarMenuItem>
     </SidebarMenu>
   );
-}
+};
