@@ -1,3 +1,5 @@
+import { AppSidebar } from "@/components/AppSidebar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import AuthGuard from "@/features/auth/AuthGuard";
 import { ReactNode } from "react";
 
@@ -6,7 +8,17 @@ type Props = {
 };
 
 const LayoutDashboard = ({ children }: Props) => {
-  return <AuthGuard>{children}</AuthGuard>;
+  return (
+    <AuthGuard>
+      <SidebarProvider>
+        <AppSidebar />
+        <main>
+          <SidebarTrigger />
+          {children}
+        </main>
+      </SidebarProvider>
+    </AuthGuard>
+  );
 };
 
 export default LayoutDashboard;

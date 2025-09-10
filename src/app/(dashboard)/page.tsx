@@ -22,7 +22,6 @@ const HomePage = () => {
   return (
     <>
       <h1>Home</h1>
-      <p>{cookie.data?.user.name ?? ""}</p>
       <Button onClick={handleSignOut} className="mt-4">
         Sair
       </Button>
