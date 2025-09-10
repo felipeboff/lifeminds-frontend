@@ -7,7 +7,6 @@ type AuthSession = { user: User; session: Session };
 export async function getServerSession(): Promise<AuthSession | null> {
   const h = await headers();
   const cookie = h.get("cookie") ?? "";
-  console.log(cookie);
 
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_API_URL}/auth/get-session`,

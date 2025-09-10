@@ -9,7 +9,6 @@ type Props = {
 
 export default async function AuthGuard({ children, isPublic = false }: Props) {
   const session = await getServerSession();
-  console.log(session);
 
   if (!session && isPublic) return children;
 
