@@ -18,11 +18,11 @@ export default async function AuthGuard({ children, isPublic = false }: Props) {
     },
   });
 
-  if (!session && isPublic) return children;
+  if (!session?.data && !session?.error && isPublic) return children;
 
-  if (!session && !isPublic) redirect("/sign-in");
+  if (!session?.data && !session?.error && !isPublic) redirect("/sign-in");
 
-  if (session && isPublic) redirect("/");
+  if (session?.data && session?.error && isPublic) redirect("/");
 
   return children;
 }
