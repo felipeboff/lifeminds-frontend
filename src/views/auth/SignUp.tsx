@@ -71,7 +71,8 @@ export default function SignUp() {
 
   const onSubmit = async (values: FormValues) => {
     try {
-      await authClient.signUp.email(values);
+      const { error } = await authClient.signUp.email(values);
+      if (error) throw new Error();
       toast.success("Conta criada com sucesso.");
       router.replace("/");
     } catch {
@@ -84,18 +85,13 @@ export default function SignUp() {
   const signUpWithGoogle = async () => {
     try {
       const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
-      if (!APP_URL) {
-        toast.error("Configuração ausente", {
-          description: "NEXT_PUBLIC_APP_URL não definida.",
-        });
-        return;
-      }
-      await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: `${APP_URL}/sign-up?status=success&provider=google`,
         newUserCallbackURL: `${APP_URL}/sign-up?status=newUser&provider=google`,
         errorCallbackURL: `${APP_URL}/sign-up?status=error&provider=google`,
       });
+      if (error) throw new Error();
     } catch {
       toast.error("Falha ao iniciar cadastro com Google.");
     }
