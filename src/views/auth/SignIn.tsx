@@ -57,7 +57,8 @@ export default function SignIn() {
 
   const onEmailPassword = async (values: SignInValues) => {
     try {
-      await authClient.signIn.email(values);
+      const { error } = await authClient.signIn.email(values);
+      if (error) throw new Error();
       toast.success("Login realizado com sucesso.");
       router.replace("/");
     } catch {
@@ -70,12 +71,13 @@ export default function SignIn() {
   const signInWithGoogle = async () => {
     try {
       const APP_URL = process.env.NEXT_PUBLIC_APP_URL;
-      await authClient.signIn.social({
+      const { error } = await authClient.signIn.social({
         provider: "google",
         callbackURL: `${APP_URL}/sign-in?status=success&provider=google`,
         newUserCallbackURL: `${APP_URL}/sign-in?status=newUser&provider=google`,
         errorCallbackURL: `${APP_URL}/sign-in?status=error&provider=google`,
       });
+      if (error) throw new Error();
     } catch {
       toast.error("Falha ao iniciar login com Google.");
     }
