@@ -1,5 +1,5 @@
-const ProfilePage = () => {
-  return <h1>Profile</h1>;
-};
+import { ProfileView } from "@/components/personal-info";
 
-export default ProfilePage;
+export default function ProfilePage() {
+  return <ProfileView />;
+}

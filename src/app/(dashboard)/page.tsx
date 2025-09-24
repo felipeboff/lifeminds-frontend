@@ -10,13 +10,11 @@ const HomePage = () => {
   const cookie = authClient.useSession();
 
   const handleSignOut = async () => {
-    await authClient.signOut({
-      fetchOptions: {
-        onSuccess: () => {
-          router.push("/sign-in");
-        },
-      },
-    });
+    try {
+      await authClient.signOut();
+    } finally {
+      router.push("/sign-in");
+    }
   };
 
   return (
