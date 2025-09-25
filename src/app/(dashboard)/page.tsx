@@ -12,7 +12,7 @@ const HomePage = () => {
   const handleSignOut = async () => {
     try {
       const { error } = await authClient.signOut();
-      if (error) throw new Error();
+      if (error) throw error;
       router.push("/sign-in");
     } catch {
       toast.error("Falha ao sair da conta.");

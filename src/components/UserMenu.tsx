@@ -1,4 +1,5 @@
 import { User, Bell, LogOut } from "lucide-react";
+import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -15,6 +16,9 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { User as UserSession } from "better-auth/types";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
 
 type Props = {
   user?: UserSession;
@@ -38,6 +42,19 @@ const UserIdentity = ({ user }: Props) => {
 };
 
 export const UserMenu = ({ user }: Props) => {
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    try {
+      const { error } = await authClient.signOut();
+      if (error) throw error;
+    } catch {
+      toast.error("Falha ao sair da conta.");
+    } finally {
+      router.push("/sign-in");
+    }
+  };
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
@@ -62,9 +79,11 @@ export const UserMenu = ({ user }: Props) => {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <User />
-                Minha conta
+              <DropdownMenuItem asChild>
+                <Link href="/profile">
+                  <User />
+                  Minha conta
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <Bell />
@@ -72,7 +91,7 @@ export const UserMenu = ({ user }: Props) => {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleSignOut}>
               <LogOut />
               Sair
             </DropdownMenuItem>
