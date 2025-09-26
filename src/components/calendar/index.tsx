@@ -6,7 +6,13 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import multiMonthPlugin from "@fullcalendar/multimonth";
 import ptBrLocale from "@fullcalendar/core/locales/pt-br";
-import type { DatesSetArg, EventInput } from "@fullcalendar/core";
+import type {
+  CalendarOptions,
+  DatesSetArg,
+  DayHeaderContentArg,
+  EventInput,
+  FormatterInput,
+} from "@fullcalendar/core";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -25,6 +31,8 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { Card, CardContent, CardHeader } from "../ui/card";
+import "./styles.css";
+import { DateFormatter } from "@fullcalendar/core/internal";
 
 type CalendarView =
   | "timeGridDay"
@@ -108,6 +116,32 @@ const Calendar = () => {
     setCurrentTitle(view.title);
   };
 
+  const handleDayHeaderContent = (value: DayHeaderContentArg) => {
+    if (value.view.type === "multiMonthYear") {
+      return value.text.slice(0, 1).toLocaleUpperCase();
+    }
+    if (value.view.type === "dayGridMonth") {
+      return value.text.toLocaleUpperCase();
+    }
+    if (
+      value.view.type === "timeGridWeek" ||
+      value.view.type === "timeGridDay"
+    ) {
+      const weekdayLabel = value.date
+        .toLocaleDateString("pt-BR", { weekday: "short" })
+        .toLocaleUpperCase();
+      const dayNumber = value.date.getDate().toString();
+
+      return (
+        <>
+          <span className="fc-custom-day-header__weekday">{weekdayLabel}</span>
+          <span className="fc-custom-day-header__day">{dayNumber}</span>
+        </>
+      );
+    }
+    return value.text;
+  };
+
   return (
     <Card>
       <CardHeader>
@@ -171,7 +205,12 @@ const Calendar = () => {
           multiMonthMaxColumns={2}
           now={now}
           nowIndicator
+          dayHeaderContent={handleDayHeaderContent}
           datesSet={handleDatesSet}
+          slotDuration={"00:15:00"}
+          slotLabelInterval={"01:00:00"}
+          slotLabelFormat={{ hour: "2-digit", minute: "2-digit" }}
+          allDayContent={""}
         />
       </CardContent>
     </Card>
